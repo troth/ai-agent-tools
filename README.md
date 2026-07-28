@@ -35,6 +35,19 @@ the NVidia Container Toolkit on the host.
 https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 )
 
+Will need to ensure that the following is in your `/etc/docker/daemon.json`
+file:
+
+    {
+      "runtimes": {
+        "nvidia": {
+          "path": "nvidia-container-runtime",
+          "runtimeArgs": []
+        }
+      },
+      "default-runtime": "nvidia"
+    }
+
 ## Container Creation
 
 To build the container image with docker compose:
