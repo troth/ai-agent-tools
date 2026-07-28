@@ -69,6 +69,8 @@ RUN curl -fsSL https://opencode.ai/install | /bin/bash
 RUN curl -fsSL https://cursor.com/install | /bin/bash
 RUN curl -fsSL https://claude.ai/install.sh | /bin/bash
 
+RUN curl -sSf https://sh.rustup.rs | bash -s -- -y
+
 # Default working directory (overridden at runtime by --workdir)
 WORKDIR /home/${USERNAME}/workspace
 CMD ["/bin/bash", "-l"]
