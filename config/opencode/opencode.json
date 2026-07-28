@@ -8,19 +8,28 @@
                 "baseURL": "http://172.31.1.22:11434/v1"
             },
             "models": {
-                "gemma4:26b": {
-                    "tools": true
-                },
-                "gemma4:31b": {
-                    "tools": true
-                },
-                "granite4.1:30b": {
+                "qwen3.6:35b": {
                     "tools": true
                 },
                 "qwen3.6:27b": {
                     "tools": true
                 },
-                "qwen3.6:35b": {
+                "gemma4:31b": {
+                    "tools": true
+                },
+                "gemma4:26b": {
+                    "tools": true
+                },
+                "gemma4:12b": {
+                    "tools": true
+                },
+                "gemma4:e4b": {
+                    "tools": true
+                },
+                "ornith:35b": {
+                    "tools": true
+                },
+                "ornith:9b": {
                     "tools": true
                 }
             }
