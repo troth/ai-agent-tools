@@ -149,12 +149,10 @@ If you have `ollama` installed on the host, you can also use it connect to the
 
 ### Installing Models
 
-Once connected, you will need to install some models for `ollama` to use.
+Once connected, you will need to install some models for `ollama` to use by
+running the following:
 
-    $ ollama pull qwen2.5-coder:7b
-    $ ollama pull qwen2.5-coder:3b
-    $ ollama pull qwen3.6:27b
-    $ ollama pull gemma4:e2b
+    $ ./ollama-pull-models.sh
 
 ### Using Models
 
