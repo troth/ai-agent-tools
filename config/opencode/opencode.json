@@ -8,6 +8,9 @@
                 "baseURL": "http://172.31.1.22:11434/v1"
             },
             "models": {
+                "qwen3.8:27b": {
+                    "tools": true
+                },
                 "qwen3.6:35b": {
                     "tools": true
                 },
@@ -26,10 +29,10 @@
                 "gemma4:e4b": {
                     "tools": true
                 },
-                "ornith:35b": {
+                "ornith-1.5:35b": {
                     "tools": true
                 },
-                "ornith:9b": {
+                "ornith-1.5:9b": {
                     "tools": true
                 }
             }
