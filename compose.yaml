@@ -27,7 +27,7 @@ services:
         build:
             context: .
             dockerfile: Dockerfile.ollama
-        image: openavr/${COMPOSE_PROJECT_NAME}-ollama:1.0.0
+        image: openavr/${COMPOSE_PROJECT_NAME}-ollama:1.1.0
         ports:
             - "11434:11434"
         volumes:

@@ -54,6 +54,8 @@ do
     shift
 done
 
+# Use podman! Docker as root is not secure!
+
 set -x
-exec docker compose "${COMPOSE_ARGS[@]}" \
+exec podman compose "${COMPOSE_ARGS[@]}" \
     run --rm --interactive "${RUN_ARGS[@]}" agents

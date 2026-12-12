@@ -1,7 +1,7 @@
 #!/bin/bash
 
 cat <<EOF >.env
-# This file was generated using ./setup-docker-env.sh.
+# This file was generated using ./setup-container-env.sh.
 # The following environment variables are used by 'docker compose'.
 
 MY_USERNAME=${USER}

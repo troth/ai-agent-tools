@@ -29,4 +29,4 @@ echo "PWD: $PWD"
 
 set -x
 
-docker compose run -P --rm ollama "$@"
+podman compose run -P --rm ollama "$@"

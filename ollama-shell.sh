@@ -1,4 +1,4 @@
 #!/bin/bash
 
 set -x
-docker compose exec ollama bash -l
+podman compose exec ollama bash -l

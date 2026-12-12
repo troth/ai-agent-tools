@@ -1,6 +1,6 @@
 # AI Agent Tools
 
-Tools for setting up OpenCode and other AI tools to be run from within a docker
+Tools for setting up OpenCode and other AI tools to be run from within a podman
 container so as to avoid polluting your workstation with npm and to restrict
 the AI access to only the data for the task at hand.
 
@@ -10,7 +10,7 @@ AI agents since they are not running directly on the host OS.
 Before trying to build or run the container, be sure to setup the environment
 needed by the container:
 
-    $ ./setup-docker-env.sh
+    $ ./setup-container-env.sh
 
 ## Docker Data Storage
 
@@ -26,6 +26,8 @@ disk if you are low on space on the partition where `/var/lib/docker` lives.
 
 There are many resources on the internet which explain how to do this.
 
+Podman stores the volumes in `~/.local/share/containers/storage/`.
+
 ## Ollama Containers and GPU Configuration
 
 In order to be able to run models in the GPU, you need to install and configure
@@ -36,7 +38,7 @@ https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install
 )
 
 Will need to ensure that the following is in your `/etc/docker/daemon.json`
-file:
+file (but is only needed for Docker, not for Podman):
 
     {
       "runtimes": {
@@ -50,13 +52,13 @@ file:
 
 ## Container Creation
 
-To build the container image with docker compose:
+To build the container image with podman compose:
 
-    $ docker compose build
+    $ podman compose build
 
 To force a rebuild of layers:
 
-    $ docker compose build --no-cache
+    $ podman compose build --no-cache
 
 A convenience script to make it easier to do the build is provided:
 
@@ -93,12 +95,12 @@ From inside the container, you can start your preferred agent tool:
 
 To run the container:
 
-    $ docker compose run --rm agents
+    $ podman compose run --rm agents
 
 To run the container mounting a specific project into the container onto the
 `$HOME/workspace` inside the container:
 
-    $ docker compose run --rm -v ${HOME}/proj/foo:${HOME}/workspace agents
+    $ podman compose run --rm -v ${HOME}/proj/foo:${HOME}/workspace agents
 
 Again, a convenience script to make it easier to run the containers is provided:
 
@@ -130,14 +132,14 @@ You can also map files instead of directories:
 Once you have start the `agents` container, you can make another connection to
 it from another terminal with the following command:
 
-    $ docker compose exec agents /bin/bash -l
+    $ podman compose exec agents /bin/bash -l
 
 ## Running a local LLM
 
 There are couple of ways to start the `ollama` container, but the following
 works for me:
 
-    $ docker compose run -P --rm ollama
+    $ podman compose run -P --rm ollama
 
 The `-P` option is needed to map the 11434 ollama port into the host.
 
@@ -148,7 +150,7 @@ Convenience script for running ollama:
 Once the `ollama` container is running, can directly connect to the container
 from the host with:
 
-    $ docker compose exec ollama bash -l
+    $ podman compose exec ollama bash -l
 
 Convenience script for connecting to the running ollama container (extra
 arguments can be passed via the command line):
