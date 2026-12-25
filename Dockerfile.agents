@@ -66,7 +66,6 @@ USER ${USERNAME}
 WORKDIR /home/${USERNAME}
 
 RUN curl -fsSL https://opencode.ai/v2/install | /bin/bash
-RUN curl -fsSL https://cursor.com/install | /bin/bash
 RUN curl -fsSL https://claude.ai/install.sh | /bin/bash
 
 RUN curl -sSf https://sh.rustup.rs | bash -s -- -y
