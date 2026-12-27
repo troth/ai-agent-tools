@@ -40,7 +40,8 @@ services:
             - OLLAMA_DEBUG=1
             - OLLAMA_KEEP_ALIVE=-1
             - NVIDIA_VISIBLE_DEVICES=all
-        runtime: nvidia
+        devices:
+            - nvidia.com/gpu=all
 
 volumes:
     ollama-data:
