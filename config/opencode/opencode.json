@@ -14,12 +14,6 @@
                 "qwen3.8:27b": {
                     "tools": true
                 },
-                "qwen3.6:35b": {
-                    "tools": true
-                },
-                "qwen3.6:27b": {
-                    "tools": true
-                },
                 "gemma4:31b": {
                     "tools": true
                 },
@@ -29,13 +23,10 @@
                 "gemma4:12b": {
                     "tools": true
                 },
-                "gemma4:e4b": {
-                    "tools": true
-                },
                 "ornith-1.5:35b": {
                     "tools": true
                 },
-                "ornith-1.5:9b": {
+                "ripple-preview:65b": {
                     "tools": true
                 }
             }
