@@ -2,6 +2,9 @@
 
 name: ai-tools
 
+x-podman:
+    in_pod: false
+
 services:
     agents:
         build:

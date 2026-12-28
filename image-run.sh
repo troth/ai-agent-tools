@@ -21,6 +21,7 @@
 
 # These args must come before the `run` command in the docker compose command.
 COMPOSE_ARGS=(
+    --verbose
     -f compose.yaml
 )
 
@@ -37,7 +38,13 @@ do
 done
 
 # These args must come after the `run` command.
-RUN_ARGS=( )
+RUN_ARGS=(
+    --rm
+
+    # This is set automatically by podman-compose, but is not actually a valid
+    # option for the main command or any subcommands.
+    # --interactive
+)
 
 while test -n "$1"
 do
@@ -57,5 +64,4 @@ done
 # Use podman! Docker as root is not secure!
 
 set -x
-exec podman compose "${COMPOSE_ARGS[@]}" \
-    run --rm --interactive "${RUN_ARGS[@]}" agents
+exec podman compose "${COMPOSE_ARGS[@]}" run "${RUN_ARGS[@]}" agents
