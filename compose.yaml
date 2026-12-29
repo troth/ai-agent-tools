@@ -9,7 +9,7 @@ services:
     agents:
         build:
             context: .
-            dockerfile: Dockerfile.agents
+            dockerfile: Containerfile.agents
             args:
                 - MY_USERNAME=${MY_USERNAME}
                 - MY_UID=${MY_UID}
@@ -30,7 +30,7 @@ services:
     ollama:
         build:
             context: .
-            dockerfile: Dockerfile.ollama
+            dockerfile: Containerfile.ollama
         image: openavr/ai-tools-ollama:1.1.0
         network_mode: "bridge"
         ports:
