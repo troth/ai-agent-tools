@@ -15,7 +15,7 @@ services:
                 - MY_UID=${MY_UID}
                 - MY_GID=${MY_GID}
         image: openavr/ai-tools-agents-${MY_USERNAME}:2.0.0
-        network_mode: "bridge"
+        network_mode: "host"
         volumes:
             - /etc/passwd:/etc/passwd:ro
             - /etc/group:/etc/group:ro
@@ -32,13 +32,16 @@ services:
             context: .
             dockerfile: Dockerfile.ollama
         image: openavr/ai-tools-ollama:1.1.0
+        network_mode: "bridge"
         ports:
-            - "11434:11434"
+            - "127.0.0.1:11434:11434"
         volumes:
             - ollama-data:/root/.ollama
         environment:
             - OLLAMA_HOST=0.0.0.0:11434
             - OLLAMA_MODELS=/root/.ollama/models
+            - OLLAMA_NUM_PARALLEL=2
+            - OLLAMA_MAX_LOADED_MODELS=1
             - OLLAMA_NO_CLOUD=1
             - OLLAMA_DEBUG=1
             - OLLAMA_KEEP_ALIVE=-1
