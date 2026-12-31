@@ -12,6 +12,19 @@ needed by the container:
 
     $ ./setup-container-env.sh
 
+## Setting Up Compose Providers
+
+By default, `podman compose` will use `docker-compose` (if it is installed)
+instead of `podman-compse` as the compose provider. When both `docker-compose`
+and `podman-compose` are installed on your system and you want to force `podman
+compose` to use the `podman-compose` engine, do the following:
+
+    $ mkdir -p ~/.config/containers/containers.conf.d
+    $ cat > ~/.config/containers/containers.conf.d/compose.conf <<EOF
+    [engine]
+    compose_providers = ["/usr/bin/podman-compose"]
+    EOF
+
 ## Docker Data Storage
 
 By default, docker is configured to use `/var/lib/docker` for data storage.
