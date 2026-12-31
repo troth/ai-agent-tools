@@ -29,4 +29,4 @@ echo "PWD: $PWD"
 
 set -x
 
-podman compose run --rm ollama "$@"
+podman compose --verbose -f compose.yaml run --service-ports --rm ollama "$@"
