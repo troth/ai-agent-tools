@@ -25,9 +25,6 @@
                 },
                 "ornith-1.5:35b": {
                     "tools": true
-                },
-                "ripple-preview:65b": {
-                    "tools": true
                 }
             }
         }

@@ -7,7 +7,6 @@ MODELS=(
     gemma4:26b
     gemma4:12b
     ornith-1.5:35b
-    ripple-preview:65b
 )
 
 for model in "${MODELS[@]}"
