@@ -15,7 +15,8 @@ services:
                 - MY_UID=${MY_UID}
                 - MY_GID=${MY_GID}
         image: openavr/ai-tools-agents-${MY_USERNAME}:2.1.0
-        network_mode: "bridge"
+        networks:
+            - ainet
         volumes:
             - /etc/passwd:/etc/passwd:ro
             - /etc/group:/etc/group:ro
@@ -32,9 +33,10 @@ services:
             context: .
             dockerfile: Containerfile.ollama
         image: openavr/ai-tools-ollama:1.1.0
-        network_mode: "bridge"
         ports:
             - "127.0.0.1:11434:11434"
+        networks:
+            - ainet
         volumes:
             - ollama-data:/root/.ollama
         environment:
@@ -51,3 +53,7 @@ services:
 
 volumes:
     ollama-data:
+
+networks:
+    ainet:
+        driver: bridge
