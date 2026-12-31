@@ -9,4 +9,4 @@
 #
 
 set -x
-exec podman compose build "$@"
+exec podman compose -f compose.yaml build "$@"
