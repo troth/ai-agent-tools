@@ -47,7 +47,7 @@ RUN curl -L -v https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-l
     && ls -al /tmp \
     && tar -C /usr/local -xf /tmp/nvim.tar.gz --strip-components=1
 
-# Do not run as root, use sudo without password; might be useless
+# Not running container as root, use sudo without password.
 RUN groupadd -g ${GID} ${USERNAME} \
     && useradd -u ${UID} -g ${GID} -m -s /bin/bash ${USERNAME} \
     && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
@@ -65,10 +65,10 @@ RUN \
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}
 
-RUN curl -fsSL https://opencode.ai/v2/install | /bin/bash
-RUN curl -fsSL https://claude.ai/install.sh | /bin/bash
+RUN curl -fsSL https://opencode.ai/v2/install | /bin/bash -s -- --version 2.7.0
+# RUN curl -fsSL https://claude.ai/install.sh | /bin/bash
 
-RUN curl -sSf https://sh.rustup.rs | bash -s -- -y
+RUN curl -sSf https://sh.rustup.rs | bash -s -- -y --default-toolchain 1.101.0
 
 # Default working directory (overridden at runtime by --workdir)
 WORKDIR /home/${USERNAME}/workspace
