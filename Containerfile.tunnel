@@ -1,0 +1,41 @@
+FROM debian:trixie
+
+# These values should be coming from the generated `.env` file.
+ARG MY_USERNAME
+ARG MY_UID
+ARG MY_GID
+
+ENV USERNAME=${MY_USERNAME:-dumbass}
+ENV UID=${MY_UID:-1000}
+ENV GID=${MY_GID:-1000}
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y \
+        bash \
+        ca-certificates \
+        curl \
+        iproute2 \
+        iputils-ping \
+        openssh-client \
+        procps \
+        sudo \
+    && rm -rf /var/lib/apt/lists/*
+
+# Not running container as root, use sudo without password.
+RUN groupadd -g ${GID} ${USERNAME} \
+    && useradd -u ${UID} -g ${GID} -m -s /bin/bash ${USERNAME} \
+    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
+    && chmod 0440 /etc/sudoers.d/${USERNAME}
+
+# Set the default shell to bash instead of dash
+RUN echo "dash dash/sh boolean false" | debconf-set-selections \
+    && dpkg-reconfigure dash
+
+RUN mkdir -p /root/.ssh && chmod 700 /root/.ssh
+
+#USER ${USERNAME}
+#WORKDIR /home/${USERNAME}
+#ENTRYPOINT ["ssh"]
+CMD ["/bin/bash", "-l"]

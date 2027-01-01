@@ -1,0 +1,11 @@
+Host ollama-tunnel
+    Hostname 172.31.1.22
+    User troth
+    IdentityFile /root/.ssh/id_ed25519
+    UserKnownHostsFile /root/.ssh/known_hosts
+    StrictHostKeyChecking yes
+    ExitOnForwardfailure yes
+    SessionType none
+    ForwardX11 no
+    ForwardAgent no
+    LocalForward 0.0.0.0:11434 127.0.0.1:11434

@@ -7,26 +7,11 @@ x-podman:
 
 services:
     agents:
-        build:
-            context: .
-            dockerfile: Containerfile.agents
-            args:
-                - MY_USERNAME=${MY_USERNAME}
-                - MY_UID=${MY_UID}
-                - MY_GID=${MY_GID}
-        image: openavr/ai-tools-agents-${MY_USERNAME}:2.1.0
+        extends:
+            file: compose-common.yaml
+            service: agents_common
         networks:
             - ainet
-        volumes:
-            - /etc/passwd:/etc/passwd:ro
-            - /etc/group:/etc/group:ro
-            - $HOME/.gitconfig:$HOME/.gitconfig:ro
-            - $PWD/config:/$HOME/.config
-            - $PWD/cache:/$HOME/.cache
-            - $PWD/local/share/opencode:$HOME/.local/share/opencode
-            - $PWD/local/state:$HOME/.local/state
-        user: ${MY_UID}:${MY_GID}
-        userns_mode: "keep-id:uid=${MY_UID},gid=${MY_GID}"
 
     ollama:
         build:

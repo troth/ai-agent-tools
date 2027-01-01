@@ -19,11 +19,10 @@
 # useful when the paths are long and you don't want to type them repeatedly.
 #
 
+PRIMARY_COMPOSE="compose.yaml"
+
 # These args must come before the `run` command in the docker compose command.
-COMPOSE_ARGS=(
-    --verbose
-    -f compose.yaml
-)
+COMPOSE_ARGS=()
 
 shopt -s nullglob
 COMPOSE_FILES=(
@@ -54,6 +53,9 @@ do
             COMPOSE_ARGS+=( "${arg}" "${2:?}" )
             shift
             ;;
+        --remote)
+            PRIMARY_COMPOSE="compose-remote.yaml"
+            ;;
         *)
             RUN_ARGS+=( "${arg}" )
             ;;
@@ -64,4 +66,5 @@ done
 # Use podman! Docker as root is not secure!
 
 set -x
-exec podman compose "${COMPOSE_ARGS[@]}" run "${RUN_ARGS[@]}" agents
+exec podman compose --verbose -f "${PRIMARY_COMPOSE}" \
+    "${COMPOSE_ARGS[@]}" run "${RUN_ARGS[@]}" agents

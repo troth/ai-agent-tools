@@ -1,0 +1,26 @@
+# vim:ts=4:sw=4:et
+#
+# Common service definitions to be extended by other compose files.
+# Do not use this directly via `-f compose-common.yaml` with `podman compose`.
+#
+
+services:
+    agents_common:
+        build:
+            context: .
+            dockerfile: Containerfile.agents
+            args:
+                - MY_USERNAME=${MY_USERNAME}
+                - MY_UID=${MY_UID}
+                - MY_GID=${MY_GID}
+        image: openavr/ai-tools-agents-${MY_USERNAME}:2.1.0
+        volumes:
+            - /etc/passwd:/etc/passwd:ro
+            - /etc/group:/etc/group:ro
+            - $HOME/.gitconfig:$HOME/.gitconfig:ro
+            - $PWD/config:/$HOME/.config
+            - $PWD/cache:/$HOME/.cache
+            - $PWD/local/share/opencode:$HOME/.local/share/opencode
+            - $PWD/local/state:$HOME/.local/state
+        user: ${MY_UID}:${MY_GID}
+        userns_mode: "keep-id:uid=${MY_UID},gid=${MY_GID}"

@@ -1,0 +1,48 @@
+# vim:ts=4:sw=4:et
+
+name: ai-tools-remote
+
+x-podman:
+    in_pod: false
+
+services:
+    # This builds on top of the 'agents_common' definition in
+    # 'compose-common.yaml'.
+    agents:
+        extends:
+            file: compose-common.yaml
+            service: agents_common
+        # NOTE: There is a bug (PR#593) in conmon < 2.2.0 which causes
+        #       it to fail when trying to setup the network using the
+        #       'network_mode: "service:ollama"' configuration. For now,
+        #       the work around is to use the egress network, but would
+        #       like to use the 'network_mode' in the future as it increases
+        #       the container isolation.
+        #network_mode: "service:ollama"
+        networks:
+            - egress
+        depends_on:
+           - ollama
+
+    ollama:
+        build:
+            context: .
+            dockerfile: Containerfile.tunnel
+            args:
+                - MY_USERNAME=${MY_USERNAME}
+                - MY_UID=${MY_UID}
+                - MY_GID=${MY_GID}
+        image: openavr/ai-tools-remote-tunnel-${MY_USERNAME}:1.0.0
+        command:
+            - ssh
+            - ollama-tunnel
+        volumes:
+            - $PWD/ssh/id_ed25519:/root/.ssh/id_ed25519:ro
+            - $PWD/ssh/ssh_config:/root/.ssh/config:ro
+            - $PWD/ssh/known_hosts:/root/.ssh/known_hosts:ro
+        networks:
+            - egress
+
+networks:
+    egress:
+        driver: bridge
