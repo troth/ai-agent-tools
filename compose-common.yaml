@@ -23,4 +23,4 @@ services:
             - $PWD/local/share/opencode:$HOME/.local/share/opencode
             - $PWD/local/state:$HOME/.local/state
         user: ${MY_UID}:${MY_GID}
-        userns_mode: "keep-id:uid=${MY_UID},gid=${MY_GID}"
+        userns_mode: "keep-id"
